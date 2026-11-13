@@ -3,4 +3,5 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="splash_background">#FF232F4B</color>
+    <color name="abu_gelap">#888888</color>
 </resources>
