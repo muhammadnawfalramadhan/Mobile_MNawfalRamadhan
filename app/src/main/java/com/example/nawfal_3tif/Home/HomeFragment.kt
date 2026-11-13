@@ -16,6 +16,7 @@ import com.example.nawfal_3tif.Home.Pertemuan5.FifthActivity
 import com.example.nawfal_3tif.Home.pertemuan_6.SixthActivity
 import com.example.nawfal_3tif.Home.Pertemuan7.SeventhActivity
 import com.example.nawfal_3tif.Home.Pertemuan_10.tenthActivity
+import com.example.nawfal_3tif.Home.Pertemuan_11.EleventActivity
 import com.example.nawfal_3tif.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {
@@ -69,6 +70,11 @@ class HomeFragment : Fragment() {
         binding.btnToTenth.setOnClickListener {
             startActivity(Intent(requireContext(), tenthActivity::class.java))
         }
+
+        binding.btnToElevent.setOnClickListener {
+            startActivity(Intent(requireContext(), EleventActivity::class.java))
+        }
+
 
         binding.btnLogout.setOnClickListener {
             AlertDialog.Builder(requireContext())

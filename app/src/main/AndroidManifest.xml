@@ -67,6 +67,10 @@
             android:name=".Home.Pertemuan_10.tenthActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Home.Pertemuan_11.EleventActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
