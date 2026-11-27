@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import com.example.nawfal_3tif.Home.HomeFragment
 import com.example.nawfal_3tif.Message.MessageFragment
 import com.example.nawfal_3tif.More.MoreFragment
+import com.example.nawfal_3tif.Note.NoteFragment
 import com.example.nawfal_3tif.databinding.ActivityBaseBinding
 
 class BaseActivity : AppCompatActivity() {
@@ -45,6 +46,11 @@ class BaseActivity : AppCompatActivity() {
 
                 R.id.more -> {
                     replaceFragment(MoreFragment())
+                    true
+                }
+
+                R.id.note -> {
+                    replaceFragment(NoteFragment())
                     true
                 }
 
