@@ -6,9 +6,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.bumptech.glide.Glide
 import com.example.nawfal_3tif.Home.Pertemuan2.SecondActivity
 import com.example.nawfal_3tif.Home.Pertemuan3.ThirdActivity
 import com.example.nawfal_3tif.Home.Pertemuan4.FourthActivity
@@ -17,7 +22,11 @@ import com.example.nawfal_3tif.Home.pertemuan_6.SixthActivity
 import com.example.nawfal_3tif.Home.Pertemuan7.SeventhActivity
 import com.example.nawfal_3tif.Home.Pertemuan_10.tenthActivity
 import com.example.nawfal_3tif.Home.Pertemuan_11.EleventActivity
+import com.example.nawfal_3tif.R
+import com.example.nawfal_3tif.data.api.CatFactApiClient
+import com.example.nawfal_3tif.data.api.PhotoApiClient
 import com.example.nawfal_3tif.databinding.FragmentHomeBinding
+import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
@@ -75,7 +84,6 @@ class HomeFragment : Fragment() {
             startActivity(Intent(requireContext(), EleventActivity::class.java))
         }
 
-
         binding.btnLogout.setOnClickListener {
             AlertDialog.Builder(requireContext())
                 .setTitle("Logout")
@@ -87,7 +95,6 @@ class HomeFragment : Fragment() {
 
                     dialog.dismiss()
 
-                    //Kembali ke halaman login dan hapus riwayat halaman sebelumnya
                     val intent = Intent(requireContext(), SixthActivity::class.java)
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)
@@ -97,6 +104,47 @@ class HomeFragment : Fragment() {
                     dialog.dismiss()
                 }
                 .show()
+        }
+
+        binding.btnRefresh.setOnClickListener {
+            loadCatFact()
+            loadPhoto()
+        }
+        loadCatFact()
+        loadPhoto()
+    }
+
+    private fun loadCatFact() {
+        lifecycleScope.launch {
+            try {
+                val response = CatFactApiClient.apiService.getCatFact()
+                binding.tvCatFact.text = "\"${response.fact}\""
+            } catch (e: Exception) {
+                binding.tvCatFact.text = "Gagal mengambil fakta kucing."
+            }
+        }
+    }
+
+    private fun loadPhoto() {
+        lifecycleScope.launch {
+            try {
+                val photos = PhotoApiClient.apiService.getPhotos()
+                binding.containerPhotos.removeAllViews()
+                for (photo in photos) {
+                    val itemView = LayoutInflater.from(requireContext()).inflate(R.layout.item_photo, binding.containerPhotos, false)
+                    val imgPhoto = itemView.findViewById<ImageView>(R.id.imgPhoto)
+                    val tvAuthor = itemView.findViewById<TextView>(R.id.tvAuthor)
+
+                    tvAuthor.text = photo.author
+                    Glide.with(requireContext())
+                        .load(photo.download_url)
+                        .into(imgPhoto)
+
+                    binding.containerPhotos.addView(itemView)
+                }
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Gagal memuat gambar", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
